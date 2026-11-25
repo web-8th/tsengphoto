@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+import { canSendEmail, getRemainingCooldown, markEmailSent } from '@/lib/rateLimit';
+
 export enum SERVICES {
   GENERAL_INQUIRIES = 'General Inquiries',
   EVENTS = 'Events',
@@ -20,32 +22,12 @@ export const contactSchema = z.object({
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
 
-const RATE_LIMIT_KEY = 'contact_last_sent';
-const COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
-
-function canSendEmail(skipRateLimit?: boolean): boolean {
-  if (skipRateLimit) return true;
-  const last = localStorage.getItem(RATE_LIMIT_KEY);
-  if (!last) return true;
-  return Date.now() - parseInt(last) > COOLDOWN_MS;
-}
-
-function getRemainingCooldown(): number {
-  const last = localStorage.getItem(RATE_LIMIT_KEY);
-  if (!last) return 0;
-  return Math.max(0, COOLDOWN_MS - (Date.now() - parseInt(last)));
-}
-
-function markEmailSent(): void {
-  localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
-}
-
 export async function sendContactForm(
   values: ContactFormValues,
   skipRateLimit?: boolean,
   formElapsedMs?: number
 ): Promise<void> {
-  if (!canSendEmail(skipRateLimit)) {
+  if (!skipRateLimit && !canSendEmail()) {
     const minutes = Math.ceil(getRemainingCooldown() / 1000 / 60);
     throw new Error(
       `Please wait ${minutes} minute${minutes > 1 ? 's' : ''} before sending another message.`
@@ -69,5 +51,5 @@ export async function sendContactForm(
     throw new Error(error ?? 'Failed to send message');
   }
 
-  markEmailSent();
+  if (!skipRateLimit) markEmailSent();
 }
