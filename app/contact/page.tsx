@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarIcon, Loader2, SendHorizonal } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -68,6 +68,11 @@ function SuccessMessage({ onReset }: { onReset: () => void }) {
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const { isAuthenticated } = useAuth();
+  // Time trap: the server rejects submissions made too soon after the form loads.
+  const renderedAt = useRef(0);
+  useEffect(() => {
+    renderedAt.current = performance.now();
+  }, []);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -79,12 +84,19 @@ export default function ContactPage() {
       services: [SERVICES.GENERAL_INQUIRIES],
       preferredDate: undefined,
       message: '',
+      website: '',
     },
   });
 
   const contactMutation = useMutation({
-    mutationFn: async (values: ContactFormValues) => {
-      await sendContactForm(values, isAuthenticated);
+    mutationFn: async ({
+      values,
+      formElapsedMs,
+    }: {
+      values: ContactFormValues;
+      formElapsedMs: number;
+    }) => {
+      await sendContactForm(values, isAuthenticated, formElapsedMs);
     },
     onSuccess: () => {
       setSubmitted(true);
@@ -101,7 +113,10 @@ export default function ContactPage() {
   });
 
   const onSubmit = (values: ContactFormValues) => {
-    contactMutation.mutate(values);
+    contactMutation.mutate({
+      values,
+      formElapsedMs: Math.round(performance.now() - renderedAt.current),
+    });
   };
 
   return (
@@ -148,6 +163,7 @@ export default function ContactPage() {
             <SuccessMessage
               onReset={() => {
                 form.reset();
+                renderedAt.current = performance.now();
                 setSubmitted(false);
               }}
             />
@@ -170,7 +186,10 @@ export default function ContactPage() {
               </div>
 
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
+                <form
+                  onSubmit={(e) => form.handleSubmit(onSubmit)(e)}
+                  className='space-y-6'
+                >
                   {/* Name row */}
                   <div
                     className={`grid grid-cols-2 gap-4 fade-in-from-right
@@ -347,6 +366,26 @@ export default function ContactPage() {
                             />
                           </FormControl>
                           <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Honeypot. Moved offscreen rather than display:none, since some bots
+                      skip hidden inputs. Hidden from screen readers and keyboard focus. */}
+                  <div
+                    aria-hidden='true'
+                    className='absolute -left-[9999px] h-px w-px overflow-hidden'
+                  >
+                    <FormField
+                      control={form.control}
+                      name='website'
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Website</FormLabel>
+                          <FormControl>
+                            <Input tabIndex={-1} autoComplete='off' {...field} />
+                          </FormControl>
                         </FormItem>
                       )}
                     />

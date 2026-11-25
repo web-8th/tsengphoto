@@ -14,6 +14,8 @@ export const contactSchema = z.object({
   services: z.array(z.nativeEnum(SERVICES)).min(1, 'Please select at least one service.'),
   preferredDate: z.date().optional(),
   message: z.string().optional(),
+  /** Honeypot. Hidden from real users; bots that fill it get dropped server-side. */
+  website: z.string().optional(),
 });
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
@@ -40,7 +42,8 @@ function markEmailSent(): void {
 
 export async function sendContactForm(
   values: ContactFormValues,
-  skipRateLimit?: boolean
+  skipRateLimit?: boolean,
+  formElapsedMs?: number
 ): Promise<void> {
   if (!canSendEmail(skipRateLimit)) {
     const minutes = Math.ceil(getRemainingCooldown() / 1000 / 60);
@@ -52,6 +55,7 @@ export async function sendContactForm(
   const formattedValues = {
     ...values,
     preferredDate: values.preferredDate?.toISOString(),
+    formElapsedMs,
   };
 
   const res = await fetch('/api/v1/contact', {
