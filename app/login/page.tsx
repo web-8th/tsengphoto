@@ -90,9 +90,7 @@ export default function LoginPage() {
             variant='muted'
             className={`fade-in-from-left w-full text-center ${getDelayClass(3)}`}
           >
-            Professional event photography services in Vancouver and Kelowna. Capturing
-            your special moments with creativity and precision. Book now for unforgettable
-            memories.
+            Event and portrait photography in Vancouver and Kelowna.
           </Text>
         </div>
       </div>

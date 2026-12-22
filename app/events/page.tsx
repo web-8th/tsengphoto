@@ -5,14 +5,14 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Events | Tseng Photography',
   description:
-    "Capturing life's special moments. From weddings to corporate gatherings, explore our event photography portfolio that preserves memories.",
+    "Dance shows, club nights, and galas I've photographed.",
 };
 
 export default function EventsPage() {
   return (
     <CollectionsPageContent
       title='Events'
-      description="Capturing life's special moments. From weddings to corporate gatherings, explore our event photography portfolio that preserves memories."
+      description="Dance shows, club nights, and galas I've photographed."
       filterType='event'
       addButtonText='Add New Event'
       countLabel='events'

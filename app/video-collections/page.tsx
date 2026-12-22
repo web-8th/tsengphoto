@@ -168,9 +168,7 @@ export default function VideoCollectionsPage() {
           className={`text-muted-foreground max-w-2xl mx-auto fade-in-from-bottom
             ${getDelayClass(1)}`}
         >
-          Explore our curated collections of videography projects. From events to creative
-          series, each collection showcases professional video production and
-          storytelling.
+          Videos filmed and edited by me.
         </Text>
       </div>
       <Separator className='border' />

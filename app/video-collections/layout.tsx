@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'Video Collections | Tseng Photography',
   description:
-    'Explore our curated collections of videography projects. Professional video production and editing services in Vancouver and Kelowna.',
+    'Videos filmed and edited by Matthew Tseng, a photographer and videographer in Vancouver and Kelowna.',
   keywords: [
     'video collections',
     'videography',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Video Collections | Tseng Photography',
     description:
-      'Explore our curated collections of videography projects. Professional video production and editing services in Vancouver and Kelowna.',
-    url: 'https://tsengphoto.vercel.app/video-collections',
+      'Videos filmed and edited by Matthew Tseng, a photographer and videographer in Vancouver and Kelowna.',
+    url: 'https://www.tsengphoto.ca/video-collections',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Video Collections | Tseng Photography',
     description:
-      'Explore our curated collections of videography projects. Professional video production and editing services in Vancouver and Kelowna.',
+      'Videos filmed and edited by Matthew Tseng, a photographer and videographer in Vancouver and Kelowna.',
     images: ['/landing/carousel/carousel_1.webp'],
   },
   alternates: {

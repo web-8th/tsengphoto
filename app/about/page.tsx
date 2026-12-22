@@ -21,7 +21,7 @@ export default function AboutPage() {
           >
             <OptimizedImage
               src='/about/about.jpg'
-              alt='Young man with glasses sitting on the edge of a blue sports car with gullwing doors open, another person standing beside him holding a camera.'
+              alt='Matthew Tseng standing on a stone-paved street beside a wooden fence, holding a camera and a green drink'
               fill
               className='object-cover'
             />
@@ -32,12 +32,11 @@ export default function AboutPage() {
             <Text variant='bd-lg'>
               Hello! My name is Matthew Tseng and I&apos;m an event photographer with 4+
               years of experience capturing both photos and videos. My photography journey
-              began in 2016 when I was a highschool student. Starting with portraits and
+              began in 2016 when I was a high school student. Starting with portraits and
               landscape, before transitioning to event photography when I got involved in
               university clubs and activities. My vision of a perfect shot is one that
               prioritizes the main subject while keeping colours more natural-like. My
-              goal is to bring satisfaction to people through the images I take of them! I
-              look forward to working with you
+              goal is to bring satisfaction to people through the images I take of them!
             </Text>
             <Text variant='bd-lg' className={`fade-in-from-top ${getDelayClass(3)}`}>
               I look forward to working with you!

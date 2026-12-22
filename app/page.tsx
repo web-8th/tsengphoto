@@ -74,7 +74,7 @@ export default function Home() {
             <OptimizedImage
               src={learnMore[0]}
               fill
-              alt='event picture with many people having fun'
+              alt='Crowd cheering with their hands up under string lights at a party'
               className='object-contain'
             />
           </div>
@@ -88,7 +88,7 @@ export default function Home() {
               className='self-center md:self-start'
               onClick={() => router.push('/events')}
             >
-              Learn More
+              See Event Photos
             </Button>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function Home() {
             <OptimizedImage
               src={learnMore[1]}
               fill
-              alt='event picture with many people having fun'
+              alt='Hong Kong skyline and harbour at night, seen from above'
               className='object-contain'
             />
           </div>
@@ -118,7 +118,7 @@ export default function Home() {
               className='self-center md:self-end'
               onClick={() => router.push('/collections')}
             >
-              Learn More
+              Browse Collections
             </Button>
           </div>
         </div>

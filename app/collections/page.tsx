@@ -14,7 +14,7 @@ export async function generateMetadata({
 
   let title = 'Collections';
   let description =
-    'Explore our portfolio of events, series, and video projects. Each collection tells a unique story through professional photography.';
+    'Dance shows, club events, and my street, portrait, and landscape series.';
   let ogImage = '/landing/carousel/carousel_1.webp';
 
   if (group) {
@@ -50,11 +50,11 @@ export async function generateMetadata({
   } else if (type) {
     const typeName = decodeURIComponent(type.replace(/\+/g, ' '));
     title = `${typeName.charAt(0).toUpperCase() + typeName.slice(1)} Collections`;
-    description = `Explore our ${typeName} photography collections.`;
+    description = `Browse my ${typeName} photography collections.`;
   } else if (q) {
     const searchQuery = decodeURIComponent(q.replace(/\+/g, ' '));
     title = `Search: ${searchQuery}`;
-    description = `Search results for "${searchQuery}" in our photography collections.`;
+    description = `Search results for "${searchQuery}" in my photography collections.`;
   }
 
   return {
@@ -85,7 +85,7 @@ export default function CollectionsPage() {
   return (
     <CollectionsPageContent
       title='Collections'
-      description='Explore our portfolio of events, series, and video projects. Each collection tells a unique story through professional photography.'
+      description='Dance shows, club events, and my street, portrait, and landscape series.'
       addButtonText='Add New Collection'
       countLabel='collections'
       itemTypeName='collection'

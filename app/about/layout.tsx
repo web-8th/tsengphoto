@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'About | Tseng Photography',
   description:
-    'Learn more about Tseng Photography, our mission, and the team behind the lens. Discover our story and what drives our passion for capturing unforgettable moments in Vancouver and Kelowna.',
+    'Matthew Tseng is an event and portrait photographer in Vancouver and Kelowna, shooting since 2016.',
   keywords: [
     'about Tseng Photography',
     'photography team',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About | Tseng Photography',
     description:
-      'Learn more about Tseng Photography, our mission, and the team behind the lens. Discover our story and what drives our passion for capturing unforgettable moments in Vancouver and Kelowna.',
-    url: 'https://tsengphoto.vercel.app/about',
+      'Matthew Tseng is an event and portrait photographer in Vancouver and Kelowna, shooting since 2016.',
+    url: 'https://www.tsengphoto.ca/about',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About | Tseng Photography',
     description:
-      'Learn more about Tseng Photography, our mission, and the team behind the lens. Discover our story and what drives our passion for capturing unforgettable moments in Vancouver and Kelowna.',
+      'Matthew Tseng is an event and portrait photographer in Vancouver and Kelowna, shooting since 2016.',
     images: ['/landing/carousel/carousel_5.webp'],
   },
   alternates: {

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'Contact Us | Tseng Photography',
   description:
-    'Get in touch with Tseng Photography for professional event and portrait photography services in Vancouver and Kelowna. Book a session or discuss your photography needs with our experienced team.',
+    'Get in touch with Tseng Photography for professional event and portrait photography services in Vancouver and Kelowna. Book a session or ask a question.',
   keywords: [
     'contact photographer',
     'photography inquiry',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Contact Us | Tseng Photography',
     description:
       'Get in touch with Tseng Photography for professional event and portrait photography services in Vancouver and Kelowna.',
-    url: 'https://tsengphoto.vercel.app/contact',
+    url: 'https://www.tsengphoto.ca/contact',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',

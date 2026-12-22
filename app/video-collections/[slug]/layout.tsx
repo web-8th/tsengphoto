@@ -42,7 +42,7 @@ export async function generateMetadata({
   const title = `${videoCollection.title} | Tseng Photography`;
   const description =
     videoCollection.description || `View ${videoCollection.title} video collection`;
-  const url = `https://tsengphoto.vercel.app/video-collections/${slug}`;
+  const url = `https://www.tsengphoto.ca/video-collections/${slug}`;
 
   const ogImage = {
     url: videoCollection.cover_image_url || FALLBACK_OG_IMAGE,
@@ -50,7 +50,7 @@ export async function generateMetadata({
   };
 
   return {
-    metadataBase: new URL('https://tsengphoto.vercel.app'),
+    metadataBase: new URL('https://www.tsengphoto.ca'),
     title,
     description,
     keywords: [

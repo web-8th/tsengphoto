@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'Photography Series & Projects | Tseng Photography',
   description:
-    'Explore our exclusive photography series and ongoing projects. Curated collections showcasing artistic vision and storytelling through professional photography in Vancouver and Kelowna.',
+    'Street, portrait, cityscape, and landscape series by Vancouver and Kelowna photographer Matthew Tseng.',
   keywords: [
     'photography series',
     'photo projects',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Photography Series & Projects | Tseng Photography',
     description:
-      'Explore our exclusive photography series and ongoing projects showcasing artistic vision and storytelling.',
-    url: 'https://tsengphoto.vercel.app/series',
+      'Street, portrait, cityscape, and landscape series by Vancouver and Kelowna photographer Matthew Tseng.',
+    url: 'https://www.tsengphoto.ca/series',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Photography Series & Projects | Tseng Photography',
     description:
-      'Explore our exclusive photography series and ongoing projects showcasing artistic vision and storytelling.',
+      'Street, portrait, cityscape, and landscape series by Vancouver and Kelowna photographer Matthew Tseng.',
     images: ['/landing/carousel/carousel_2.webp'],
   },
   alternates: {
