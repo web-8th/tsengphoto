@@ -1,4 +1,5 @@
 import { Logger } from '@/lib/logger';
+import { removeUpload } from '@/lib/remove-upload';
 import { createClient } from '@/utils/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -73,20 +74,10 @@ export async function DELETE(req: NextRequest) {
           fileUrl: cover_image_url,
         });
 
-        const response = await fetch(`${req.nextUrl.origin}/api/v1/uploads`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            uploadId: cover_image_id,
-            fileUrl: cover_image_url,
-          }),
-        });
+        const { error: removeError } = await removeUpload(cover_image_id);
 
-        if (!response.ok) {
-          const errorData = await response.json();
-          Logger.error('Failed to delete cover image upload:', errorData);
+        if (removeError) {
+          Logger.error('Failed to delete cover image upload:', removeError);
           // Continue anyway - video collection is already updated
         } else {
           Logger.info(

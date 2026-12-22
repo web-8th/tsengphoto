@@ -1,4 +1,5 @@
 import { Logger } from '@/lib/logger';
+import { removeUpload } from '@/lib/remove-upload';
 import { createClient } from '@/utils/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -146,18 +147,9 @@ export async function PATCH(request: NextRequest) {
       currentCollection?.cover_image_url
     ) {
       try {
-        const response = await fetch(`${request.nextUrl.origin}/api/v1/uploads`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            uploadId: oldCoverImageId,
-            fileUrl: currentCollection.cover_image_url,
-          }),
-        });
+        const { error: removeError } = await removeUpload(oldCoverImageId);
 
-        if (!response.ok) {
+        if (removeError) {
           Logger.error('Failed to delete old cover image');
         }
       } catch (err) {

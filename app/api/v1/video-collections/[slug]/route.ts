@@ -1,4 +1,5 @@
 import { Logger } from '@/lib/logger';
+import { removeUpload } from '@/lib/remove-upload';
 import { createClient } from '@/utils/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -62,7 +63,7 @@ export async function GET(
  * Also deletes associated cover image from UploadThing
  */
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
@@ -103,18 +104,9 @@ export async function DELETE(
     // Delete cover image from UploadThing if it exists
     if (videoCollection.cover_image_url && videoCollection.cover_image_id) {
       try {
-        const response = await fetch(`${request.nextUrl.origin}/api/v1/uploads`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            uploadId: videoCollection.cover_image_id,
-            fileUrl: videoCollection.cover_image_url,
-          }),
-        });
+        const { error: removeError } = await removeUpload(videoCollection.cover_image_id);
 
-        if (!response.ok) {
+        if (removeError) {
           Logger.error('Failed to delete cover image from UploadThing');
         }
       } catch (err) {
