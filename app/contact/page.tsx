@@ -173,7 +173,6 @@ export default function ContactPage() {
           ) : (
             <>
               <div className='mb-12'>
-                <Text className={`fade-in-from-right ${getDelayClass(0)}`}>Contact</Text>
                 <Text
                   variant='hd-lg'
                   className={`leading-tight fade-in-from-right ${getDelayClass(1)}`}
