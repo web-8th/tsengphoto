@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'Event Photography Services | Tseng Photography',
   description:
-    'Professional event photography in Vancouver and Kelowna. From corporate events to private celebrations, we capture every moment with artistic precision. View our portfolio and book your event today.',
+    'Professional event photography in Vancouver and Kelowna. See past dance shows, club nights, and galas, or book your event.',
   keywords: [
     'event photography',
     'corporate events',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Event Photography Services | Tseng Photography',
     description:
-      'Professional event photography in Vancouver and Kelowna. Capturing your special moments with creativity and precision.',
-    url: 'https://tsengphoto.vercel.app/events',
+      'Professional event photography in Vancouver and Kelowna. See past dance shows, club nights, and galas.',
+    url: 'https://www.tsengphoto.ca/events',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Event Photography Services | Tseng Photography',
     description:
-      'Professional event photography in Vancouver and Kelowna. Capturing your special moments with creativity and precision.',
+      'Professional event photography in Vancouver and Kelowna. See past dance shows, club nights, and galas.',
     images: ['/landing/carousel/carousel_1.webp'],
   },
   alternates: {

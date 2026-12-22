@@ -51,8 +51,8 @@ function SuccessMessage({ onReset }: { onReset: () => void }) {
         </Text>
       </div>
       <Text variant='bd-md' className={`fade-in-from-left ${getDelayClass(28)}`}>
-        Thank you for reaching out. I&lsquo;ll be in touch with you shortly to discuss
-        your project.
+        Thank you for reaching out. I&apos;ll be in touch with you shortly to discuss your
+        project.
       </Text>
       <Button
         variant='link'
@@ -140,11 +140,14 @@ export default function ContactPage() {
           className={`absolute bottom-10 left-8 right-8 fade-in-from-bottom
             ${getDelayClass(10)}`}
         >
-          <Text variant='caption' className={`fade-in-from-bottom ${getDelayClass(11)}`}>
-            Let&lsquo;s make some memories.
+          <Text
+            variant='caption'
+            className={`text-white/80 fade-in-from-bottom ${getDelayClass(11)}`}
+          >
+            Let&apos;s make some memories.
           </Text>
 
-          <div className={`fade-in-from-bottom ${getDelayClass(12)}`}>
+          <div className={`text-white fade-in-from-bottom ${getDelayClass(12)}`}>
             <Text variant='hd-lg'>Book a session with</Text>
             <Text variant='hd-xl' className={`fade-in-from-bottom ${getDelayClass(13)}`}>
               Tseng Photography.
@@ -170,7 +173,6 @@ export default function ContactPage() {
           ) : (
             <>
               <div className='mb-12'>
-                <Text className={`fade-in-from-right ${getDelayClass(0)}`}>Contact</Text>
                 <Text
                   variant='hd-lg'
                   className={`leading-tight fade-in-from-right ${getDelayClass(1)}`}

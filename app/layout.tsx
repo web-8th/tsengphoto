@@ -30,13 +30,13 @@ const fontMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: 'Event Photography in Vancouver and Kelowna | Tseng Photography',
   description:
-    'Professional event photography services in Vancouver and Kelowna. Capturing your special moments with creativity and precision. Book now for unforgettable memories.',
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+    'Professional event photography services in Vancouver and Kelowna. Weddings, corporate events, parties, portraits, and graduations.',
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   openGraph: {
     title: 'Event Photography in Vancouver and Kelowna | Tseng Photography',
     description:
-      'Professional event photography services in Vancouver and Kelowna. Capturing your special moments with creativity and precision.',
-    url: 'https://tsengphoto.vercel.app',
+      'Professional event photography services in Vancouver and Kelowna. Weddings, corporate events, parties, portraits, and graduations.',
+    url: 'https://www.tsengphoto.ca',
     siteName: 'Tseng Photography',
     images: [
       {
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Event Photography in Vancouver and Kelowna | Tseng Photography',
     description:
-      'Professional event photography services in Vancouver and Kelowna. Capturing your special moments with creativity and precision.',
+      'Professional event photography services in Vancouver and Kelowna. Weddings, corporate events, parties, portraits, and graduations.',
     images: ['/landing/carousel/carousel_1.webp'],
   },
   robots: {

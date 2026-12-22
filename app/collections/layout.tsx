@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tsengphoto.vercel.app'),
+  metadataBase: new URL('https://www.tsengphoto.ca'),
   title: 'Collections | Tseng Photography',
   description:
     'Browse my collection of event photography, video projects, and photo series. Professional photography services in Vancouver and Kelowna.',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'Collections | Tseng Photography',
     description:
       'Browse my collection of event photography, video projects, and photo series. Professional photography services in Vancouver and Kelowna.',
-    url: 'https://tsengphoto.vercel.app/collections',
+    url: 'https://www.tsengphoto.ca/collections',
     siteName: 'Tseng Photography',
     type: 'website',
     locale: 'en_CA',

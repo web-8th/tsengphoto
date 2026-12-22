@@ -53,6 +53,7 @@ function LoginButton({ onClose }: { onClose?: () => void }) {
       render={<Link href='/login' onClick={onClose} />}
     >
       <LogIn />
+      <span className='sr-only'>Log in</span>
     </Button>
   );
 }
@@ -121,12 +122,12 @@ const portfolioLinks = [
   {
     href: '/collections',
     label: 'Collections',
-    description: 'Browse through curated collections of my photography work',
+    description: 'All of my event galleries and photo series.',
   },
   {
     href: '/series',
     label: 'Series',
-    description: 'Explore themed photo series and ongoing projects.',
+    description: 'Street, portrait, cityscape, and landscape photos.',
   },
   {
     href: '/video-collections',

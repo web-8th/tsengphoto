@@ -141,11 +141,13 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Something went wrong.' }, { status: 400 });
     }
 
-    // Delete old cover image if it was changed or removed
+    // Delete old cover image if it was changed or removed. Partial updates, such as
+    // publishing, don't send cover_image_id and must keep the current cover.
     const oldCoverImageId = currentCollection?.cover_image_id;
     const newCoverImageId = updates.cover_image_id;
 
     if (
+      'cover_image_id' in updates &&
       oldCoverImageId &&
       oldCoverImageId !== newCoverImageId &&
       currentCollection?.cover_image_url

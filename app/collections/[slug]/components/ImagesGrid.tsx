@@ -302,8 +302,8 @@ export function ImagesGrid({
           bg-muted/30 fade-in-from-top ${getDelayClass(isDrive ? 4 : 1)}`}
         >
           <Text variant='bd-sm' className='text-muted-foreground'>
-            💡 <strong>Hint:</strong> Bulk downloading is only available on desktop. To
-            save images on mobile, long press any image and select &quot;Save Image&quot;.
+            <strong>Hint:</strong> Bulk downloading is only available on desktop. To save
+            images on mobile, long press any image and select &quot;Save Image&quot;.
           </Text>
         </div>
       )}
