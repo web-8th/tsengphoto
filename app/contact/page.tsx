@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { CalendarIcon, Loader2, SendHorizonal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -29,6 +30,8 @@ import { getDelayClass } from '@/utils/animations';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
@@ -68,6 +71,8 @@ function SuccessMessage({ onReset }: { onReset: () => void }) {
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const { isAuthenticated } = useAuth();
+  const [token, setToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
   // Time trap: the server rejects submissions made too soon after the form loads.
   const renderedAt = useRef(0);
   useEffect(() => {
@@ -96,7 +101,7 @@ export default function ContactPage() {
       values: ContactFormValues;
       formElapsedMs: number;
     }) => {
-      await sendContactForm(values, isAuthenticated, formElapsedMs);
+      await sendContactForm(values, isAuthenticated, formElapsedMs, token);
     },
     onSuccess: () => {
       setSubmitted(true);
@@ -109,6 +114,11 @@ export default function ContactPage() {
       toast.error('Failed to send message', {
         description: error.message,
       });
+    },
+    onSettled: () => {
+      // Tokens are single-use: always get a fresh one
+      turnstileRef.current?.reset();
+      setToken(null);
     },
   });
 
@@ -393,11 +403,25 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {/* Bot check. Stays hidden unless Cloudflare needs a click. */}
+                  {TURNSTILE_SITE_KEY && (
+                    <Turnstile
+                      ref={turnstileRef}
+                      siteKey={TURNSTILE_SITE_KEY}
+                      options={{ appearance: 'interaction-only' }}
+                      onSuccess={setToken}
+                      onExpire={() => setToken(null)}
+                      onError={() => setToken(null)}
+                    />
+                  )}
+
                   {/* Submit */}
                   <div className={`pt-2 fade-in-from-right ${getDelayClass(9)}`}>
                     <Button
                       type='submit'
-                      disabled={contactMutation.isPending}
+                      disabled={
+                        contactMutation.isPending || (!!TURNSTILE_SITE_KEY && !token)
+                      }
                       className='w-full h-12'
                     >
                       {contactMutation.isPending ? (

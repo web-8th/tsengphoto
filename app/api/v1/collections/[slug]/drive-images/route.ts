@@ -14,7 +14,7 @@ export async function GET(
     // Fetch collection to get drive_link
     const { data: collection, error } = await supabase
       .from('collections')
-      .select('drive_link')
+      .select('drive_link, is_published')
       .eq('slug', slug)
       .single();
 
@@ -41,7 +41,10 @@ export async function GET(
     const response = NextResponse.json({ data: images }, { status: 200 });
     response.headers.set(
       'Cache-Control',
-      'public, s-maxage=86400, stale-while-revalidate=86400'
+      // An admin can open an unpublished collection: keep that out of the shared cache
+      collection.is_published
+        ? 'public, s-maxage=86400, stale-while-revalidate=86400'
+        : 'private, no-store'
     );
     return response;
   } catch (error) {

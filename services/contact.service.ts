@@ -9,13 +9,19 @@ export enum SERVICES {
 }
 
 export const contactSchema = z.object({
-  firstName: z.string().min(1, 'First name is required.'),
-  lastName: z.string().min(1, 'Last name is required.'),
+  firstName: z
+    .string()
+    .min(1, 'First name is required.')
+    .max(100, 'First name is too long.'),
+  lastName: z
+    .string()
+    .min(1, 'Last name is required.')
+    .max(100, 'Last name is too long.'),
   email: z.email('Invalid email format.'),
-  phone: z.string().optional(),
+  phone: z.string().max(40, 'Phone number is too long.').optional(),
   services: z.array(z.nativeEnum(SERVICES)).min(1, 'Please select at least one service.'),
   preferredDate: z.date().optional(),
-  message: z.string().optional(),
+  message: z.string().max(5000, 'Message is too long.').optional(),
   /** Honeypot. Hidden from real users; bots that fill it get dropped server-side. */
   website: z.string().optional(),
 });
@@ -25,7 +31,8 @@ export type ContactFormValues = z.infer<typeof contactSchema>;
 export async function sendContactForm(
   values: ContactFormValues,
   skipRateLimit?: boolean,
-  formElapsedMs?: number
+  formElapsedMs?: number,
+  turnstileToken?: string | null
 ): Promise<void> {
   if (!skipRateLimit && !canSendEmail()) {
     const minutes = Math.ceil(getRemainingCooldown() / 1000 / 60);
@@ -38,6 +45,7 @@ export async function sendContactForm(
     ...values,
     preferredDate: values.preferredDate?.toISOString(),
     formElapsedMs,
+    turnstileToken: turnstileToken ?? undefined,
   };
 
   const res = await fetch('/api/v1/contact', {

@@ -10,13 +10,16 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'URL parameter required' }, { status: 400 });
     }
 
-    // Only allow Google Drive URLs
-    if (!imageUrl.includes('googleusercontent.com')) {
+    // Only allow Google Drive URLs. Compare the parsed host: a substring check also
+    // matches https://evil.example/?googleusercontent.com
+    const url = URL.canParse(imageUrl) ? new URL(imageUrl) : null;
+    if (url?.protocol !== 'https:' || url.host !== 'lh3.googleusercontent.com') {
       return NextResponse.json({ error: 'Invalid URL' }, { status: 400 });
     }
 
     // Fetch the image from Google Drive
-    const response = await fetch(imageUrl, {
+    const response = await fetch(url, {
+      redirect: 'error',
       headers: {
         'User-Agent': 'Mozilla/5.0',
       },
@@ -30,8 +33,13 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const imageBuffer = await response.arrayBuffer();
+    // Never serve HTML or SVG from our own origin: both can run scripts
     const contentType = response.headers.get('content-type') || 'image/jpeg';
+    if (!contentType.startsWith('image/') || contentType.startsWith('image/svg')) {
+      return NextResponse.json({ error: 'Invalid URL' }, { status: 400 });
+    }
+
+    const imageBuffer = await response.arrayBuffer();
 
     // Return the image with proper headers.
     // s-maxage lets Vercel's CDN cache it, so repeats don't re-run this function (FOT)
